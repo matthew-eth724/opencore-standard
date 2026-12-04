@@ -22,14 +22,16 @@ The premise: the product is usually thin, the buyer is a skeptic, and the page h
 
 ## Install
 
-Copy the folder into your agent's skills directory:
+```bash
+npx skills add matthew-eth724/opencore-standard
+```
+
+Detects your installed agents and links the skill into each one. Add `-g` for a global install, or `-a claude-code` to target a single agent.
+
+To install by hand instead, copy the folder into your skills directory:
 
 ```bash
-# Claude Code / agents that read ~/.claude/skills
-cp -r opencore-standard ~/.claude/skills/
-
-# or the ~/.agents convention
-cp -r opencore-standard ~/.agents/skills/
+cp -r opencore-standard ~/.claude/skills/     # or ~/.agents/skills/
 ```
 
 The skill activates on its `description` — building, rewriting, or reviewing a tool landing page.

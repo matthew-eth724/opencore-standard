@@ -11,6 +11,10 @@ The premise: the product is usually thin, the buyer is a skeptic, and the page h
 
 **The two-line summary:** name the job the tool removes, show the real interface, and be explicit about what it does not do.
 
+```bash
+npx skills add matthew-eth724/opencore-standard
+```
+
 ---
 
 ## Activate this skill when
