@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-dialect="instrument">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolname — one line, the job it removes</title>
+<meta name="description" content="Literal, contains a number. One sentence of scope, one of breadth.">
+<link rel="stylesheet" href="tokens.css">
+</head>
+<body>
+
+<!-- ─── 1. NAV ─────────────────────────────────────────────────────────── -->
+<header class="nav">
+  <a class="nav__brand" href="/"><svg class="nav__mark" width="20" height="20" aria-hidden="true"><use href="#mark"/></svg>Toolname</a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="/docs">Docs</a><a href="/guides">Guides</a><a href="/changelog">Changelog</a>
+  </nav>
+  <div class="nav__actions">
+    <a href="https://github.com/…" rel="noreferrer">GitHub</a>
+    <a class="btn btn--primary" href="/docs">Get started <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ─── 2. HERO ──────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <!-- optional: <p class="hero__eyebrow label">v1.0 — Introducing the new runtime →</p> -->
+    <h1 class="display-xl"><span>Give your agent</span> <span>a sandbox.</span></h1>
+    <p class="lede hero__sub">One import, then commands, files and git inside an isolated VM.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="/docs">Read the docs <span aria-hidden="true">↗</span></a>
+      <button class="install" data-copy="bun add @scope/tool">
+        <span class="install__sigil" aria-hidden="true">$</span>
+        <code>bun add @scope/tool</code>
+        <span class="install__icon" aria-hidden="true">⧉</span>
+        <span class="sr-only" role="status" aria-live="polite"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ─── 3. WORKS-WITH ────────────────────────────────────────────────── -->
+  <section class="section" aria-label="Works with">
+    <div class="frame"><div class="marquee">
+      <ul class="marquee__track">
+        <li class="marquee__item">One</li><li class="marquee__item">Two</li>
+        <li class="marquee__item">Three</li><li class="marquee__item">Four</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <!-- ─── 4. MANIFESTO ─────────────────────────────────────────────────── -->
+  <section class="manifesto">
+    <p class="manifesto__copy">
+      <span style="--i:0">Create </span><span style="--i:1">it. </span>
+      <span style="--i:2">Run </span><span style="--i:3">anything. </span>
+      <span style="--i:4">Gone </span><span style="--i:5">when </span><span style="--i:6">the </span><span style="--i:7">scope </span><span style="--i:8">exits.</span>
+    </p>
+  </section>
+
+  <!-- ─── 5. VALUE (bento) ─────────────────────────────────────────────── -->
+  <section class="section">
+    <div class="frame">
+      <h2 class="h2">Everything the job needs. One <span class="mono">import</span>.</h2>
+      <div class="bento" style="margin-top:var(--s6)">
+        <article class="span-7">
+          <figure class="art">
+            <figcaption class="art__bar"><span>run.ts</span></figcaption>
+            <pre tabindex="0"><code>await using box = await createSandbox(e2b())
+await box.$`bun test`</code></pre>
+          </figure>
+        </article>
+        <article class="span-5">
+          <h3 class="h3">Change the adapter. Keep the code.</h3>
+          <p class="body-sm">Every adapter passes the same conformance suite.</p>
+          <!-- micro-visual required: swap arrow, state row, diff, bar, or tree -->
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 6. PROOF (swap | safety | eject | protocol | local | determinism | method) ── -->
+  <section class="section">
+    <div class="frame">
+      <h2 class="h2">Local, cloud, or in-memory.</h2>
+      <p class="body">The same API everywhere. <a href="/docs/providers">See the providers</a>.</p>
+    </div>
+  </section>
+
+  <!-- ─── 7. LIFECYCLE ─────────────────────────────────────────────────── -->
+  <section class="section">
+    <div class="frame">
+      <h2 class="h2">Everything for the lifecycle. Nothing pretending to be magic.</h2>
+      <ol class="steps" style="margin-top:var(--s6)">
+        <li class="step">
+          <span class="step__n label">01 — Create</span>
+          <div>
+            <div class="step__preview" aria-hidden="true"></div>
+            <h3 class="h3">Start a sandbox</h3>
+            <p class="body-sm">One call, one adapter, no credentials in your code.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ─── 8. LIMITS — never omit ───────────────────────────────────────── -->
+  <section class="section">
+    <div class="frame">
+      <h2 class="h2">What it does not promise.</h2>
+      <table class="limits">
+        <caption class="sr-only">Behaviour when the provider rejects a request</caption>
+        <thead><tr><th scope="col">When</th><th scope="col">What happens</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td><b>Accepted</b></td><td>Resolves</td><td>Nothing else is tried.</td></tr>
+          <tr><td><b>Rate limited</b></td><td>Retries</td><td>Once on the same provider, then stops.</td></tr>
+          <tr><td><b>Unknown outcome</b></td><td>Throws</td><td>It may be in flight; never retried.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─── 9. CLOSE ─────────────────────────────────────────────────────── -->
+  <section class="close">
+    <p class="close__kicker">Create it. Run it. Let the scope close it.</p>
+    <h2 class="display-l">Give your agent a sandbox without writing a provider client.</h2>
+    <div class="close__actions">
+      <a class="btn btn--primary" href="/docs">Start building</a>
+      <a class="btn btn--ghost" href="https://github.com/…">View source</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer__brand">Toolname</div>
+  <nav class="footer__col" aria-label="More tools">
+    <span class="label">More from Publisher</span>
+    <ul>
+      <li><a href="#"><b>Sibling One</b> <span>What it does in six words</span></a></li>
+      <li><a href="#"><b>Sibling Two</b> <span>What it does in six words</span></a></li>
+    </ul>
+  </nav>
+  <nav class="footer__col" aria-label="Resources">
+    Docs · Blog · Sitemap · Contributing · Sponsor
+  </nav>
+</footer>
+
+<script>
+// Copy buttons: swap icon, announce in the live region, execCommand fallback.
+document.querySelectorAll("[data-copy]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var text = btn.getAttribute("data-copy");
+    var status = btn.querySelector('[role="status"]');
+    var done = function () { if (status) status.textContent = "Copied"; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var t = document.createElement("textarea");
+      t.value = text; t.setAttribute("readonly", ""); t.style.position = "absolute";
+      t.style.left = "-9999px"; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(t);
+    }
+  });
+});
+
+// Manifesto reveal, one observer, honours reduced motion.
+var m = document.querySelector(".manifesto");
+if (m) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    m.classList.add("is-visible");
+  } else if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { m.classList.add("is-visible"); io.disconnect(); }
+      });
+    }, { threshold: 0.15 });
+    io.observe(m);
+  } else { m.classList.add("is-visible"); }
+}
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="currentColor"/></symbol></svg>
+</body>
+</html>

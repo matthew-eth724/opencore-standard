@@ -1,0 +1,171 @@
+/* ==========================================================================
+   OpenCore Standard — tokens.css
+   Drop in, then set data-dialect on <html>:
+     <html data-dialect="editorial">   flagship / broadest tool
+     <html data-dialect="paper">       authored, local-first, playful
+     <html data-dialect="instrument">  infrastructure, protocols, agent tools
+     <html data-dialect="data">        benchmark / evidence pages
+   Optional: data-theme="dark" on paper.
+   ========================================================================== */
+
+/* ---------- foundation ---------- */
+:root{
+  --frame:1200px; --frame-wide:1280px;
+  --gutter:clamp(20px,4vw,72px);
+  --measure:68ch; --measure-hero:54ch;
+
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem;
+  --s6:2rem;   --s7:3rem; --s8:4rem;   --s9:6rem; --s10:8rem;
+
+  --r-sm:2px; --r-md:10px; --r-lg:16px; --r-full:999px;
+
+  --dur:180ms; --dur-reveal:560ms;
+  --ease:cubic-bezier(.2,.6,.2,1);
+  --section-y:clamp(64px,10vw,160px);
+  --rule-width:1px; --radius-card:var(--r-sm);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ui);
+  font-size:1.0625rem;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+ul,ol{margin:0;padding:0}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.frame{width:min(var(--frame),100% - var(--gutter)*2);margin-inline:auto}
+.frame--wide{width:min(var(--frame-wide),100% - var(--gutter)*2);margin-inline:auto}
+.section{padding-block:var(--section-y)}
+.rule{border:0;border-top:1px solid var(--rule);margin:0}
+
+/* ---------- type roles ---------- */
+.display-xl{font-family:var(--font-display);font-weight:var(--display-weight);
+  font-size:clamp(3.25rem,8vw,8.5rem);line-height:var(--display-leading);
+  letter-spacing:var(--display-tracking);text-wrap:balance;margin:0}
+.display-l{font-family:var(--font-display);font-weight:var(--display-weight);
+  font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.02;
+  letter-spacing:calc(var(--display-tracking) * .66);text-wrap:balance;margin:0}
+.h2{font-size:clamp(1.75rem,2.8vw,2.5rem);font-weight:500;line-height:1.1;
+  letter-spacing:-.03em;text-wrap:balance;margin:0}
+.h3{font-size:1.25rem;font-weight:560;line-height:1.3;letter-spacing:-.015em;margin:0}
+.lede{font-size:clamp(1.0625rem,1.4vw,1.25rem);line-height:1.55;
+  color:var(--text-muted);max-width:var(--measure-hero);margin:0;text-wrap:pretty}
+.body{font-size:1.0625rem;line-height:1.6;max-width:var(--measure);text-wrap:pretty}
+.body-sm{font-size:.9375rem;line-height:1.55;color:var(--text-muted);text-wrap:pretty}
+.label{font-family:var(--font-mono);font-size:.6875rem;line-height:1;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint)}
+.mono{font-family:var(--font-mono);font-size:.875rem;line-height:1.7;
+  font-variant-ligatures:none}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.15rem;
+  font:inherit;font-size:.9375rem;font-weight:500;line-height:1.2;
+  border-radius:var(--radius-card);border:1px solid transparent;cursor:pointer;
+  transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),
+             transform var(--dur) var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn--primary{background:var(--accent);color:var(--on-accent)}
+.btn--ghost{border-color:var(--rule);color:var(--text)}
+.btn--ghost:hover{background:var(--surface)}
+
+/* ==========================================================================
+   Dialect: Editorial Warm
+   ========================================================================== */
+[data-dialect="editorial"]{
+  --bg:#090908; --surface:#11110f; --surface-2:#171715;
+  --rule:#2b2b27; --rule-soft:rgba(255,255,255,.06);
+  --text:#f4f3ef; --text-muted:#a09f97; --text-faint:#6e6d66;
+  --accent:#7ba2ff; --on-accent:#090908;
+  --ok:#8fc79a; --warn:#d98a7a;
+  --code-kw:#d39e8a; --code-fn:#b7c7d6; --code-str:#cdbb8c;
+  --code-prop:#a9b8a0; --code-comment:#6e6d66;
+  --font-display:"Iowan Old Style",Baskerville,"Times New Roman",Georgia,serif;
+  --font-ui:Geist,ui-sans-serif,system-ui,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --display-weight:400; --display-leading:.9; --display-tracking:-.06em;
+  --radius-card:2px;
+}
+
+/* ==========================================================================
+   Dialect: Paper
+   ========================================================================== */
+[data-dialect="paper"]{
+  --bg:#ffffff; --surface:#fbf8f3; --surface-2:#f2ede4;
+  --rule:#e7e2da; --rule-soft:#f0ebe3;
+  --text:#1c1a17; --text-muted:#57534c; --text-faint:#8a857c;
+  --accent:#e8542f; --accent-text:#c9441f; --on-accent:#ffffff;
+  --ok:#3d7442; --warn:#a8473b;
+  --code-kw:#9a4a2e; --code-fn:#2f5577; --code-str:#7a5f1a;
+  --code-prop:#4d6440; --code-comment:#8a857c;
+  --font-display:Fraunces,Georgia,serif;
+  --font-ui:Fraunces,Georgia,serif;
+  --font-hand:"Caveat",ui-serif,serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,monospace;
+  --display-weight:430; --display-leading:1.06; --display-tracking:-.02em;
+  --radius-card:10px; --rule-width:2px;
+}
+[data-dialect="paper"][data-theme="dark"]{
+  --bg:#131110; --surface:#1b1917; --surface-2:#232019;
+  --rule:#3b3631; --rule-soft:#2a2723;
+  --text:#f2efe9; --text-muted:#beb7aa; --text-faint:#989184;
+  --accent:#e8542f; --accent-text:#e8542f; --on-accent:#ffffff;
+}
+
+/* ==========================================================================
+   Dialect: Instrument
+   ========================================================================== */
+[data-dialect="instrument"]{
+  --bg:#0b0b0c; --surface:#111214; --surface-2:#16171a;
+  --rule:#23252a; --rule-soft:rgba(255,255,255,.09);
+  --text:#ecebe8; --text-body:#c7cdd6; --text-muted:#8d8e93; --text-faint:#697180;
+  --accent:#efa43b; --on-accent:#0b0b0c;
+  --ok:#8fc79a; --warn:#d98a7a;
+  --code-kw:#d39e8a; --code-fn:#b7c7d6; --code-str:#cdbb8c;
+  --code-prop:#a9b8a0; --code-comment:#5f6674;
+  --font-display:"Geist Pixel Square",Geist,ui-sans-serif,system-ui,sans-serif;
+  --font-ui:Geist,ui-sans-serif,system-ui,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,"SF Mono",monospace;
+  --display-weight:400; --display-leading:1.02; --display-tracking:-.04em;
+  --radius-card:10px;
+}
+[data-dialect="instrument"][data-theme="light"]{
+  --bg:#f7f5f0; --surface:#f1eee7; --surface-2:#e9e5dc;
+  --rule:#e3dfd6; --rule-soft:#ece8e0;
+  --text:#1c1a17; --text-muted:#6b6760; --text-faint:#8f8c84;
+  --accent:#b4613a; --on-accent:#ffffff;
+  --ok:#3d7442; --warn:#a8473b;
+}
+
+/* ==========================================================================
+   Dialect: Data
+   ========================================================================== */
+[data-dialect="data"]{
+  --bg:#0b0b0c; --surface:#131417; --surface-2:#191b1f;
+  --rule:rgba(255,255,255,.10); --rule-soft:rgba(255,255,255,.06);
+  --text:#f1f3f6; --text-muted:#9aa3b0; --text-faint:#697180;
+  --accent:#8b9cff; --on-accent:#0b0b0c;
+  --ok:#8fc79a; --warn:#e8a33c; --bad:#d98a7a;
+  --font-display:var(--font-ui);
+  --font-ui:Geist,ui-sans-serif,system-ui,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,monospace;
+  --display-weight:500; --display-leading:1.02; --display-tracking:-.035em;
+  --radius-card:6px;
+  font-variant-numeric:tabular-nums;
+}
+[data-dialect="data"] table,[data-dialect="data"] .num{font-variant-numeric:tabular-nums}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;
+  }
+}
